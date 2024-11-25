@@ -48,6 +48,11 @@
             </tr>
 <tr>
                 <td>8</td>
+                <td> DROP TABLE 테이블이름; </td>
+                <td> 테이블이름 삭제 </td>
+            </tr>
+<tr>
+                <td>9</td>
                 <td> + </td>
                 <td> + </td>
             </tr>
