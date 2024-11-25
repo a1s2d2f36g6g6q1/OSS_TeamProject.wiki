@@ -1,7 +1,6 @@
 
 
 <body>
-    <h1 style="text-align: center;"> 주요 shell 명령어</h1>
     <table>
         <thead>
             <tr>
