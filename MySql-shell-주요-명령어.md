@@ -52,6 +52,24 @@
             </tr>
 <tr>
                 <td>9</td>
+                <td> INSERT INTO users (username, password) VALUES ('아이디', '비밀번호');
+ </td>
+                <td> 아이디와 비밀번호로 유저 생성 </td>
+            </tr>
+<tr>
+                <td>10</td>
+                <td> SELECT id FROM users WHERE username = '아이디';
+ </td>
+                <td> 아이디의 user_id확인 </td>
+            </tr>
+<tr>
+                <td>11</td>
+                <td> INSERT INTO scores (user_id, username, game, high_score) VALUES (유저아이디, '아이디', '게임', 점수);
+ </td>
+                <td> user_id의 아이디에 게임 점수 생성 </td>
+            </tr>
+<tr>
+                <td>12</td>
                 <td> + </td>
                 <td> + </td>
             </tr>
