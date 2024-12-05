@@ -1,9 +1,6 @@
-# OSS Team Project Wiki
 
 **Welcome to the OSS Team Project Wiki!**  
 여기는 OSS 팀 프로젝트의 문서화된 모든 정보를 제공하는 곳입니다. 프로젝트를 이해하고 개발 환경을 설정하는 데 필요한 모든 자료를 이곳에서 확인하실 수 있습니다.
-
-## 📚 Wiki Pages Overview
 
 ### 주요 페이지 목록
 - [API 문서](https://github.com/a1s2d2f3g6g6q1/OSS_TeamProject/wiki/API)  
