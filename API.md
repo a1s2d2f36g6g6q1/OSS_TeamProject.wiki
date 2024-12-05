@@ -1,4 +1,3 @@
-# API 문서
 
 ## 기본 URL
 모든 API 엔드포인트의 기본 URL: http://localhost:5000/
