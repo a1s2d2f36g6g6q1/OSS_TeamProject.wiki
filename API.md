@@ -1,87 +1,87 @@
-# API Documentation
+# API 문서
 
-## Base URL
-The base URL for all API endpoints is: `http://yourserver.com/api`
+## 기본 URL
+모든 API 엔드포인트의 기본 URL: `http://yourserver.com/api`
 
-## Endpoints
+## 엔드포인트
 
-### Login
-Authenticate a user with a username and password.
+### 로그인
+사용자 이름과 비밀번호로 사용자를 인증합니다.
 
-| HTTP Method   | POST                |
-|---------------|---------------------|
-| URL           | `/login`            |
-| Headers       | `Content-Type: application/json` |
-| Request Body  | `{ "username": "string", "password": "string" }` |
-| Success Response | **Status Code:** 200 OK |
-| Response Body | `{ "success": true, "message": "Login successful" }` |
+| HTTP 메소드  | POST                |
+|--------------|---------------------|
+| URL          | `/login`            |
+| 헤더         | `Content-Type: application/json` |
+| 요청 본문    | `{ "username": "string", "password": "string" }` |
+| 성공 응답    | **상태 코드:** 200 OK |
+| 응답 본문    | `{ "success": true, "message": "Login successful" }` |
 
-**Error Responses:**
+**오류 응답:**
 
-- **Status Code:** 400 Bad Request  
+- **상태 코드:** 400 Bad Request  
   `{ "success": false, "message": "Username and password required" }`
   
-- **Status Code:** 401 Unauthorized  
+- **상태 코드:** 401 Unauthorized  
   `{ "success": false, "message": "Invalid username or password" }`
   
-- **Status Code:** 500 Internal Server Error  
+- **상태 코드:** 500 Internal Server Error  
   `{ "success": false, "message": "Database error" }`
 
-### Save Score
-Save or update a user's high score for a specific game.
+### 점수 저장
+특정 게임에 대한 사용자의 최고 점수를 저장하거나 업데이트합니다.
 
-| HTTP Method   | POST                |
-|---------------|---------------------|
-| URL           | `/save-score`       |
-| Headers       | `Content-Type: application/json` |
-| Request Body  | `{ "username": "string", "game": "string", "score": number }` |
-| Success Response | **Status Code:** 200 OK |
-| Response Body | `{ "success": true, "message": "Score updated successfully" }` |
+| HTTP 메소드  | POST                |
+|--------------|---------------------|
+| URL          | `/save-score`       |
+| 헤더         | `Content-Type: application/json` |
+| 요청 본문    | `{ "username": "string", "game": "string", "score": number }` |
+| 성공 응답    | **상태 코드:** 200 OK |
+| 응답 본문    | `{ "success": true, "message": "Score updated successfully" }` |
 
-**Error Responses:**
+**오류 응답:**
 
-- **Status Code:** 400 Bad Request  
+- **상태 코드:** 400 Bad Request  
   `{ "success": false, "message": "Invalid input" }`
   
-- **Status Code:** 500 Internal Server Error  
+- **상태 코드:** 500 Internal Server Error  
   `{ "success": false, "message": "Database error" }`
 
-### Get All Scores
-Retrieve the top 10 high scores for each game.
+### 전체 점수 조회
+각 게임에 대한 상위 10개의 점수를 조회합니다.
 
-| HTTP Method   | GET                |
-|---------------|---------------------|
-| URL           | `/get-all-scores`   |
-| Request Parameters | None           |
-| Success Response | **Status Code:** 200 OK |
-| Response Body | `{ "gameScores": [ { "game": "string", "username": "string", "high_score": number, "rank": number } ] }` |
+| HTTP 메소드  | GET                |
+|--------------|---------------------|
+| URL          | `/get-all-scores`   |
+| 요청 매개변수 | 없음               |
+| 성공 응답    | **상태 코드:** 200 OK |
+| 응답 본문    | `{ "gameScores": [ { "game": "string", "username": "string", "high_score": number, "rank": number } ] }` |
 
-**Error Response:**
+**오류 응답:**
 
-- **Status Code:** 500 Internal Server Error  
+- **상태 코드:** 500 Internal Server Error  
   `{ "error": "Failed to fetch scores from database" }`
 
-### Get User Scores
-Retrieve all high scores for a specific user across all games.
+### 사용자 점수 조회
+특정 사용자의 모든 게임에 대한 최고 점수를 조회합니다.
 
-| HTTP Method   | GET                |
-|---------------|---------------------|
-| URL           | `/get-user-scores`  |
-| Query Parameters | `username` (string) - **Required** |
-| Success Response | **Status Code:** 200 OK |
-| Response Body | `{ "success": true, "userScores": [ { "game": "string", "high_score": number } ] }` |
+| HTTP 메소드  | GET                |
+|--------------|---------------------|
+| URL          | `/get-user-scores`  |
+| 쿼리 매개변수 | `username` (string) - **필수** |
+| 성공 응답    | **상태 코드:** 200 OK |
+| 응답 본문    | `{ "success": true, "userScores": [ { "game": "string", "high_score": number } ] }` |
 
-**Error Responses:**
+**오류 응답:**
 
-- **Status Code:** 400 Bad Request  
+- **상태 코드:** 400 Bad Request  
   `{ "success": false, "message": "Username required" }`
   
-- **Status Code:** 500 Internal Server Error  
+- **상태 코드:** 500 Internal Server Error  
   `{ "success": false, "message": "Failed to fetch user scores" }`
 
-## Notes
-- All request and response bodies are in JSON format.
-- The `Content-Type: application/json` header must be included in all POST requests.
-- The `/save-score` endpoint updates the high score based on the game:
-  - For the game named `"mine"`, a lower score is better, so it keeps the lowest score.
-  - For other games, higher scores are better, so it keeps the highest score.
+## 참고 사항
+- 모든 요청 및 응답 본문은 JSON 형식입니다.
+- 모든 POST 요청에는 `Content-Type: application/json` 헤더가 포함되어야 합니다.
+- `/save-score` 엔드포인트는 게임에 따라 최고 점수를 업데이트합니다:
+  - 게임 이름이 `"mine"`인 경우 낮은 점수가 더 좋으므로 가장 낮은 점수를 유지합니다.
+  - 다른 게임의 경우 높은 점수가 더 좋으므로 가장 높은 점수를 유지합니다.
